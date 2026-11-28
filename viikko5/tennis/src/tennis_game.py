@@ -11,19 +11,22 @@ class TennisGame:
         else:
             self.player2_points = self.player2_points + 1
 
+    def _tie_score(self):
+        if self.player1_points == 0:
+            return "Love-All"
+        elif self.player1_points == 1:
+            return "Fifteen-All"
+        elif self.player1_points == 2:
+            return "Thirty-All"
+        else:
+            return "Deuce"
+
     def get_score(self):
         score = ""
         temp_score = 0
 
         if self.player1_points == self.player2_points:
-            if self.player1_points == 0:
-                score = "Love-All"
-            elif self.player1_points == 1:
-                score = "Fifteen-All"
-            elif self.player1_points == 2:
-                score = "Thirty-All"
-            else:
-                score = "Deuce"
+            score = self._tie_score()
         elif self.player1_points >= 4 or self.player2_points >= 4:
             point_difference = self.player1_points - self.player2_points
 
