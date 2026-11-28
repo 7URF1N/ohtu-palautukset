@@ -1,4 +1,6 @@
 class TennisGame:
+    POINT_NAMES = ("Love", "Fifteen", "Thirty", "Forty")
+
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
         self.player2_name = player2_name
@@ -41,9 +43,7 @@ class TennisGame:
             return self._advantage_or_win_score()
 
         else:
-            point_names = ["Love", "Fifteen", "Thirty", "Forty"]
-
-            player1_score = point_names[self.player1_points]
-            player2_score = point_names[self.player2_points]
+            player1_score = self.POINT_NAMES[self.player1_points]
+            player2_score = self.POINT_NAMES[self.player2_points]
 
             return f"{player1_score}-{player2_score}"
