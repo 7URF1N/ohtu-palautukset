@@ -25,13 +25,13 @@ class TennisGame:
             else:
                 score = "Deuce"
         elif self.player1_points >= 4 or self.player2_points >= 4:
-            minus_result = self.player1_points - self. player2_points
+            point_difference = self.player1_points - self.player2_points
 
-            if minus_result == 1:
+            if point_difference == 1:
                 score = "Advantage player1"
-            elif minus_result == -1:
+            elif point_difference == -1:
                 score = "Advantage player2"
-            elif minus_result >= 2:
+            elif point_difference >= 2:
                 score = "Win for player1"
             else:
                 score = "Win for player2"
