@@ -28,6 +28,14 @@ Helsingin yliopiston Ohjelmistotuotanto-kurssin 2026 harjoitustehtävien palautu
 - **Tehtävä 6 – TDD agentin kanssa:** [tdd-ostoskori](viikko4/tdd-ostoskori) | [TDD-raportti](viikko4/tdd_ai.md)
 - **Tehtävä 7 – Git-tägit:** [harjoitustiedosto](viikko4/git_tagit.txt) | [Git-tägit](https://github.com/7URF1N/ohtu-palautukset/tags)
 
+## Viikko 5
+
+- **Tehtävät 1–2 – Gitin palautus- ja revert-harjoitukset:** tehty Git-committeina
+- **Tehtävä 3 – Git rebase:** tehty erillisessä harjoitusrepositoriossa
+- **Tehtävä 4 – Tennis Refactoring:** [tennis](viikko5/tennis) | [Pull request](https://github.com/7URF1N/ohtu-palautukset/pull/1)
+- **Tehtävä 5 – Pull request ja koodikatselmointi:** [review.md](viikko5/review.md)
+- **Tehtävä 6 – Good vibe with warehouses:** [Ohtuvarasto](https://github.com/7URF1N/ohtuvarasto) | [Pull request](https://github.com/7URF1N/ohtuvarasto/pull/2) | [vibe.md](viikko5/vibe.md)
+
 ## Käytetyt työkalut ja teknologiat
 
 Python, uv, Git, GitHub, GitHub Actions, Flask, Robot Framework, Playwright ja OpenCode.
