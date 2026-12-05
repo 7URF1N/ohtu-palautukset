@@ -8,7 +8,6 @@ class Komento(Enum):
     NOLLAUS = 3
     KUMOA = 4
 
-
 class Kayttoliittyma:
     def __init__(self, sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
@@ -21,6 +20,7 @@ class Kayttoliittyma:
             Komento.EROTUS: self._erotus,
             Komento.NOLLAUS: self._nollaus
         }
+        self._edellinen_komento = None
 
     def kaynnista(self):
         self._arvo_var = StringVar()
@@ -69,10 +69,18 @@ class Kayttoliittyma:
             return 0
 
     def _suorita_komento(self, komento):
-        komento_olio = self._komennot.get(komento)
+        if komento == Komento.KUMOA:
+            if self._edellinen_komento is not None:
+                self._edellinen_komento.kumoa()
+                self._edellinen_komento = None
+                self._kumoa_painike["state"] = constants.DISABLED
+        else:
+            komento_olio = self._komennot.get(komento)
 
-        if komento_olio is not None:
-            komento_olio.suorita()
+            if komento_olio is not None:
+                komento_olio.suorita()
+                self._edellinen_komento = komento_olio
+                self._kumoa_painike["state"] = constants.NORMAL
 
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED
