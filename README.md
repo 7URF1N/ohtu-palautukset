@@ -36,6 +36,13 @@ Helsingin yliopiston Ohjelmistotuotanto-kurssin 2026 harjoitustehtävien palautu
 - **Tehtävä 5 – Pull request ja koodikatselmointi:** [review.md](viikko5/review.md)
 - **Tehtävä 6 – Good vibe with warehouses:** [Ohtuvarasto](https://github.com/7URF1N/ohtuvarasto) | [Pull request](https://github.com/7URF1N/ohtuvarasto/pull/2) | [vibe.md](viikko5/vibe.md)
 
+## Viikko 6
+
+- **Tehtävät 1–2 – Komentomalli ja kumoa:** [laskin](viikko6/laskin)
+- **Tehtävät 3–4 – NHL-kyselykieli:** [query-language](viikko6/query-language/src/matchers.py)
+- **Tehtävät 5–6 – Parannettu kyselykieli:** [QueryBuilder](viikko6/query-language/src/query_builder.py)
+- **Tehtävä 7 – Suunnittele ensin, toteuta sitten:** [Kyselyparseri](viikko6/query-language/src/query_parser.py) | [Dokumentaatio](viikko6/query-language/QUERY_LANGUAGE.md) | [AI-raportti](viikko6/plan.md)
+
 ## Käytetyt työkalut ja teknologiat
 
 Python, uv, Git, GitHub, GitHub Actions, Flask, Robot Framework, Playwright ja OpenCode.
