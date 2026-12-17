@@ -36,6 +36,8 @@ def _tilanne_json(pelitila, ekan_siirto=None, tokan_siirto=None, tulos=None):
         "ekan_pisteet": tuomari.ekan_pisteet,
         "tokan_pisteet": tuomari.tokan_pisteet,
         "tasapelit": tuomari.tasapelit,
+        "peli_paattynyt": pelitila["peli_paattynyt"],
+        "voittaja": pelitila["voittaja"],
     }
 
 
@@ -55,7 +57,13 @@ def uusi_peli():
     peli = luo_peli(valinta)
     pelitunnus = str(uuid.uuid4())
     session["pelitunnus"] = pelitunnus
-    pelit[pelitunnus] = {"peli": peli, "tuomari": Tuomari(), "pelimuoto": pelimuoto}
+    pelit[pelitunnus] = {
+        "peli": peli,
+        "tuomari": Tuomari(),
+        "pelimuoto": pelimuoto,
+        "peli_paattynyt": False,
+        "voittaja": None,
+    }
     return jsonify(_tilanne_json(pelit[pelitunnus]))
 
 
@@ -64,6 +72,11 @@ def pelaa_kierros():
     pelitila = _pelitila()
     if pelitila is None:
         return jsonify({"virhe": "Aloita ensin uusi peli."}), 400
+    if pelitila["peli_paattynyt"]:
+        return jsonify({
+            **_tilanne_json(pelitila),
+            "virhe": "Peli on jo päättynyt. Aloita uusi peli pelataksesi uudelleen.",
+        }), 409
 
     data = request.get_json(silent=True) or {}
     eka = data.get("eka_siirto")
@@ -86,6 +99,19 @@ def pelaa_kierros():
         tulos = "Ensimmäinen pelaaja voitti kierroksen."
     else:
         tulos = "Toinen pelaaja voitti kierroksen."
+
+    if tuomari.ekan_pisteet >= 5:
+        pelitila["peli_paattynyt"] = True
+        pelitila["voittaja"] = "Ensimmäinen pelaaja"
+    elif tuomari.tokan_pisteet >= 5:
+        pelitila["peli_paattynyt"] = True
+        pelitila["voittaja"] = (
+            "Toinen pelaaja" if pelitila["pelimuoto"] == "pelaajat" else "Tietokone"
+        )
+
+    if pelitila["peli_paattynyt"]:
+        tulos = f"Peli päättyi! Voittaja: {pelitila['voittaja']}. " \
+            f"Lopputulos: {tuomari.ekan_pisteet}–{tuomari.tokan_pisteet}."
 
     return jsonify(_tilanne_json(pelitila, eka, toka, tulos))
 

@@ -54,6 +54,25 @@ Uusi peli nollaa aiemman pistetilanteen
     Element Should Contain    id:tasapelit    0
     Element Should Contain    id:kierroksen-tulos    Valitse siirto aloittaaksesi.
 
+Viides voitto päättää pelin ja lukitsee siirtovalinnat
+    Select Game Mode    pelaajat
+    FOR    ${index}    IN RANGE    5
+        Click Element    css:#ekan-siirron-valinta button[data-siirto="k"]
+        Click Element    css:#tokan-siirron-valinta button[data-siirto="s"]
+        Click Button    id:pelaa-kierros
+        ${odotetut_pisteet}=    Evaluate    ${index} + 1
+        Wait Until Element Contains    id:ekan-pisteet    ${odotetut_pisteet}
+    END
+    Wait Until Element Contains    id:pelaaja-otsikko    Voittaja: Ensimmäinen pelaaja
+    Element Should Contain    id:kierroksen-tulos    Lopputulos: 5–0
+    Element Should Contain    id:ekan-pisteet    5
+    Element Should Be Disabled    css:#ekan-siirron-valinta button[data-siirto="k"]
+    Element Should Be Disabled    css:#tokan-siirron-valinta button[data-siirto="s"]
+    Click Button    Aloita uusi peli
+    Element Should Contain    id:ekan-pisteet    0
+    Element Should Contain    id:tokan-pisteet    0
+    Element Should Be Enabled    css:#ekan-siirron-valinta button[data-siirto="k"]
+
 *** Keywords ***
 Open Game Page
     Open Browser    ${BASE_URL}    ${BROWSER}

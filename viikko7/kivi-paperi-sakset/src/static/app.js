@@ -19,6 +19,14 @@ function paivitaTilanne(tilanne) {
   document.querySelector("#ekan-pisteet").textContent = tilanne.ekan_pisteet;
   document.querySelector("#tokan-pisteet").textContent = tilanne.tokan_pisteet;
   document.querySelector("#tasapelit").textContent = tilanne.tasapelit;
+  const lukittu = tilanne.peli_paattynyt;
+  ekaValinta.querySelectorAll("button").forEach((painike) => {
+    painike.disabled = lukittu;
+  });
+  tokaValinta.querySelectorAll("button").forEach((painike) => {
+    painike.disabled = lukittu;
+  });
+  kierrosPainike.disabled = lukittu || valittuEka === null || valittuToka === null;
 }
 
 async function pyynto(osoite, tiedot) {
@@ -45,7 +53,6 @@ lomake.addEventListener("submit", async (tapahtuma) => {
       : "Sinun siirtosi";
     valittuEka = null;
     valittuToka = null;
-    kierrosPainike.disabled = true;
     paivitaTilanne(tilanne);
   } catch (virhe) {
     naytaVirhe(virhe.message);
@@ -54,7 +61,7 @@ lomake.addEventListener("submit", async (tapahtuma) => {
 
 ekaValinta.addEventListener("click", async (tapahtuma) => {
   const siirto = tapahtuma.target.dataset.siirto;
-  if (!siirto || !pelimuoto) return;
+  if (!siirto || !pelimuoto || tapahtuma.target.disabled) return;
   naytaVirhe();
   if (pelimuoto === "pelaajat") {
     valittuEka = siirto;
@@ -71,7 +78,7 @@ ekaValinta.addEventListener("click", async (tapahtuma) => {
 
 tokaValinta.addEventListener("click", (tapahtuma) => {
   const siirto = tapahtuma.target.dataset.siirto;
-  if (!siirto) return;
+  if (!siirto || tapahtuma.target.disabled) return;
   valittuToka = siirto;
   kierrosPainike.disabled = valittuEka === null;
 });
@@ -80,14 +87,16 @@ kierrosPainike.addEventListener("click", async () => {
   if (!valittuEka || !valittuToka) return;
   naytaVirhe();
   try {
-    paivitaTilanne(await pyynto("/api/kierros", {
+    const tilanne = await pyynto("/api/kierros", {
       eka_siirto: valittuEka,
       toka_siirto: valittuToka,
-    }));
+    });
     valittuEka = null;
     valittuToka = null;
-    kierrosPainike.disabled = true;
-    document.querySelector("#pelaaja-otsikko").textContent = "Ensimmäinen pelaaja";
+    paivitaTilanne(tilanne);
+    document.querySelector("#pelaaja-otsikko").textContent = tilanne.peli_paattynyt
+      ? `Peli päättyi. Voittaja: ${tilanne.voittaja}.`
+      : "Ensimmäinen pelaaja";
   } catch (virhe) {
     naytaVirhe(virhe.message);
   }
