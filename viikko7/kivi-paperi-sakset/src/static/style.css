@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172033;
+  background: #f1f5f9;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+.pelilauta {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 0.5rem 2rem #17203318;
+}
+
+h1 { margin-top: 0; }
+
+form, .siirrot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+button, select {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.5rem;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #e0f2fe; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.tulokset {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cbd5e1;
+}
+
+.virhe { color: #b91c1c; }

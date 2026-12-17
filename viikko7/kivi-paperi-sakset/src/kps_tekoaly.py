@@ -11,3 +11,8 @@ class KPSTekoaly(KiviPaperiSakset):
         print(f"Tietokone valitsi: {siirto}")
         self._tekoaly.aseta_siirto(ekan_siirto)
         return siirto
+
+    def _toisen_siirto_webissa(self, ekan_siirto, annettu_siirto=None):
+        siirto = self._tekoaly.anna_siirto()
+        self._tekoaly.aseta_siirto(ekan_siirto)
+        return siirto

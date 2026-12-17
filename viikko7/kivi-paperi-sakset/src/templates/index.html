@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kivi–paperi–sakset</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="pelilauta">
+    <h1>Kivi–paperi–sakset</h1>
+
+    <form id="uusi-peli-lomake">
+      <label for="pelimuoto">Pelimuoto</label>
+      <select id="pelimuoto" name="pelimuoto">
+        <option value="pelaajat">Kaksi pelaajaa</option>
+        <option value="tekoaly">Perus-tekoäly</option>
+        <option value="parempi-tekoaly">Parannettu tekoäly</option>
+      </select>
+      <button type="submit">Aloita uusi peli</button>
+    </form>
+
+    <section id="pelialue" hidden aria-live="polite">
+      <h2>Tee siirtosi</h2>
+      <p id="pelaaja-otsikko">Ensimmäinen pelaaja</p>
+      <div class="siirrot" id="ekan-siirron-valinta">
+        <button type="button" data-siirto="k">Kivi</button>
+        <button type="button" data-siirto="p">Paperi</button>
+        <button type="button" data-siirto="s">Sakset</button>
+      </div>
+
+      <div id="tokan-siirron-alue" hidden>
+        <p>Toisen pelaajan siirto</p>
+        <div class="siirrot" id="tokan-siirron-valinta">
+          <button type="button" data-siirto="k">Kivi</button>
+          <button type="button" data-siirto="p">Paperi</button>
+          <button type="button" data-siirto="s">Sakset</button>
+        </div>
+        <button type="button" id="pelaa-kierros" disabled>Pelaa kierros</button>
+      </div>
+
+      <p id="virhe" class="virhe" role="alert"></p>
+      <section class="tulokset" aria-label="Pelitilanne">
+        <h2>Viimeisin kierros</h2>
+        <p>Ensimmäisen pelaajan siirto: <strong id="eka-siirto">–</strong></p>
+        <p>Toisen pelaajan siirto: <strong id="toka-siirto">–</strong></p>
+        <p id="kierroksen-tulos">Valitse siirto aloittaaksesi.</p>
+        <h2>Pisteet</h2>
+        <p>Ensimmäinen pelaaja <strong id="ekan-pisteet">0</strong> – <strong id="tokan-pisteet">0</strong> Toinen pelaaja</p>
+        <p>Tasapelit: <strong id="tasapelit">0</strong></p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
