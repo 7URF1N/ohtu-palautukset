@@ -34,6 +34,7 @@ class WebPelinPaattymistestit(unittest.TestCase):
         self.assertEqual(tasapeli["ekan_pisteet"], 2)
         self.assertEqual(tasapeli["tokan_pisteet"], 0)
         self.assertEqual(tasapeli["tasapelit"], 1)
+        self.assertEqual(tasapeli["kierroshistoria"][0]["tulos"], "Tasapeli.")
 
         for _ in range(3):
             vastaus = self.pelaa_kierros("k", "s")
@@ -64,6 +65,61 @@ class WebPelinPaattymistestit(unittest.TestCase):
         self.assertEqual(vastaus.json["voittaja"], "Toinen pelaaja")
         self.assertEqual(vastaus.json["ekan_pisteet"], 0)
         self.assertEqual(vastaus.json["tokan_pisteet"], 5)
+
+
+class WebKierroshistoriaTestit(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+
+    def aloita_peli(self, pelimuoto):
+        return self.client.post("/api/uusi-peli", json={"pelimuoto": pelimuoto})
+
+    def pelaa_kierros(self, eka, toka=None):
+        tiedot = {"eka_siirto": eka}
+        if toka is not None:
+            tiedot["toka_siirto"] = toka
+        return self.client.post("/api/kierros", json=tiedot)
+
+    def test_historia_toimii_kaikissa_pelimuodoissa_ja_uusi_peli_tyhjentaa_sen(self):
+        for pelimuoto in ("pelaajat", "tekoaly", "parempi-tekoaly"):
+            with self.subTest(pelimuoto=pelimuoto):
+                aloitus = self.aloita_peli(pelimuoto)
+                self.assertEqual(aloitus.status_code, 200)
+                self.assertEqual(aloitus.json["kierroshistoria"], [])
+
+                vastaus = self.pelaa_kierros("k", "p" if pelimuoto == "pelaajat" else None)
+                self.assertEqual(vastaus.status_code, 200)
+                historia = vastaus.json["kierroshistoria"]
+                self.assertEqual(len(historia), 1)
+                self.assertEqual(historia[0]["eka_siirto"], "Kivi")
+                self.assertIn(historia[0]["toka_siirto"], ("Kivi", "Paperi", "Sakset"))
+                self.assertTrue(historia[0]["tulos"])
+
+                uusi = self.aloita_peli(pelimuoto)
+                self.assertEqual(uusi.json["kierroshistoria"], [])
+
+    def test_historia_nayttaa_enintaan_viisi_viimeisinta_kierrosta_uusimmasta_aloittaen(self):
+        self.aloita_peli("pelaajat")
+
+        for kierros in range(7):
+            siirrot = ("k", "s") if kierros % 2 == 0 else ("s", "k")
+            vastaus = self.pelaa_kierros(*siirrot)
+
+        historia = vastaus.json["kierroshistoria"]
+        self.assertEqual(len(historia), 5)
+        self.assertEqual(
+            [(kierros["eka_siirto"], kierros["toka_siirto"]) for kierros in historia],
+            [("Kivi", "Sakset"), ("Sakset", "Kivi"), ("Kivi", "Sakset"),
+             ("Sakset", "Kivi"), ("Kivi", "Sakset")],
+        )
+        self.assertEqual(
+            [kierros["tulos"] for kierros in historia],
+            ["Ensimmäinen pelaaja voitti kierroksen.",
+             "Toinen pelaaja voitti kierroksen.",
+             "Ensimmäinen pelaaja voitti kierroksen.",
+             "Toinen pelaaja voitti kierroksen.",
+             "Ensimmäinen pelaaja voitti kierroksen."],
+        )
 
 
 if __name__ == "__main__":

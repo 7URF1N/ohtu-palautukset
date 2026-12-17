@@ -19,6 +19,12 @@ function paivitaTilanne(tilanne) {
   document.querySelector("#ekan-pisteet").textContent = tilanne.ekan_pisteet;
   document.querySelector("#tokan-pisteet").textContent = tilanne.tokan_pisteet;
   document.querySelector("#tasapelit").textContent = tilanne.tasapelit;
+  const historia = document.querySelector("#kierroshistoria");
+  historia.replaceChildren(...tilanne.kierroshistoria.map((kierros) => {
+    const rivi = document.createElement("li");
+    rivi.textContent = `Ensimmäinen pelaaja: ${kierros.eka_siirto}, toinen pelaaja: ${kierros.toka_siirto}. ${kierros.tulos}`;
+    return rivi;
+  }));
   const lukittu = tilanne.peli_paattynyt;
   ekaValinta.querySelectorAll("button").forEach((painike) => {
     painike.disabled = lukittu;

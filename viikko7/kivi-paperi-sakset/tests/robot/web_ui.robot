@@ -25,6 +25,8 @@ Kaksi pelaajaa voi pelata ja pisteet lasketaan
     Click Button    id:pelaa-kierros
     Wait Until Element Contains    id:eka-siirto    Kivi
     Element Should Contain    id:toka-siirto    Paperi
+    Element Should Contain    id:kierroshistoria    Kivi
+    Element Should Contain    id:kierroshistoria    Paperi
     Element Should Contain    id:tokan-pisteet    1
     Element Should Contain    id:ekan-pisteet    0
 
@@ -34,6 +36,7 @@ Perus-tekoäly vastaa pelaajan siirtoon
     Click Element    css:#ekan-siirron-valinta button[data-siirto="k"]
     Wait Until Element Contains    id:eka-siirto    Kivi
     Assert Valid AI Round
+    Element Should Contain    id:kierroshistoria    Kivi
 
 Parannettu tekoäly vastaa pelaajan siirtoon
     Select Game Mode    parempi-tekoaly
@@ -41,6 +44,7 @@ Parannettu tekoäly vastaa pelaajan siirtoon
     Click Element    css:#ekan-siirron-valinta button[data-siirto="k"]
     Wait Until Element Contains    id:eka-siirto    Kivi
     Assert Valid AI Round
+    Element Should Contain    id:kierroshistoria    Kivi
 
 Uusi peli nollaa aiemman pistetilanteen
     Select Game Mode    pelaajat
@@ -53,6 +57,8 @@ Uusi peli nollaa aiemman pistetilanteen
     Element Should Contain    id:tokan-pisteet    0
     Element Should Contain    id:tasapelit    0
     Element Should Contain    id:kierroksen-tulos    Valitse siirto aloittaaksesi.
+    ${historian_rivien_maara}=    Get Element Count    css:#kierroshistoria li
+    Should Be Equal As Integers    ${historian_rivien_maara}    0
 
 Viides voitto päättää pelin ja lukitsee siirtovalinnat
     Select Game Mode    pelaajat

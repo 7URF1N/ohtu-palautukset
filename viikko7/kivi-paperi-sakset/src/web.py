@@ -38,6 +38,7 @@ def _tilanne_json(pelitila, ekan_siirto=None, tokan_siirto=None, tulos=None):
         "tasapelit": tuomari.tasapelit,
         "peli_paattynyt": pelitila["peli_paattynyt"],
         "voittaja": pelitila["voittaja"],
+        "kierroshistoria": list(reversed(pelitila["kierroshistoria"])),
     }
 
 
@@ -63,6 +64,7 @@ def uusi_peli():
         "pelimuoto": pelimuoto,
         "peli_paattynyt": False,
         "voittaja": None,
+        "kierroshistoria": [],
     }
     return jsonify(_tilanne_json(pelit[pelitunnus]))
 
@@ -99,6 +101,14 @@ def pelaa_kierros():
         tulos = "Ensimmäinen pelaaja voitti kierroksen."
     else:
         tulos = "Toinen pelaaja voitti kierroksen."
+    kierroksen_tulos = tulos
+
+    pelitila["kierroshistoria"].append({
+        "eka_siirto": siirtojen_nimet[eka],
+        "toka_siirto": siirtojen_nimet[toka],
+        "tulos": kierroksen_tulos,
+    })
+    pelitila["kierroshistoria"] = pelitila["kierroshistoria"][-5:]
 
     if tuomari.ekan_pisteet >= 5:
         pelitila["peli_paattynyt"] = True
