@@ -22,7 +22,7 @@ Melko helppoa. Muutin pelin lopetusehtoa niin, että voittoon tarvitaan vähint�
 
 # 6. Noudattiko agentti prompt-tiedoston ohjeita? Miten varmistit sen, ja pitikö prompt-tiedostoa muuttaa?
 
-Agentti suoritti tekemäni /katselmointi-komennon ja antoi korjausehdotuksia. Komento toimi, mutta en varmistanut erikseen, tarkistiko agentti jokaisen tiedoston.
+Kyllä. Tarkistin katselmointiraportista, että agentti oli käynyt läpi kaikki 16 lähdekoodi- ja testitiedostoa sekä käsitellyt vaaditut asiat. Komento saatiin toimimaan oikeassa projektikansiossa, eikä siihen tarvinnut tehdä suurempia muutoksia.
 
 # 7. Mitä katselmointi löysi, ja olivatko löydökset aiheellisia?
 
