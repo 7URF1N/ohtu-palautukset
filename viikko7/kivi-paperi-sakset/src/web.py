@@ -110,10 +110,16 @@ def pelaa_kierros():
     })
     pelitila["kierroshistoria"] = pelitila["kierroshistoria"][-5:]
 
-    if tuomari.ekan_pisteet >= 5:
+    if (
+        tuomari.ekan_pisteet >= 3
+        and tuomari.ekan_pisteet - tuomari.tokan_pisteet >= 2
+    ):
         pelitila["peli_paattynyt"] = True
         pelitila["voittaja"] = "Ensimmäinen pelaaja"
-    elif tuomari.tokan_pisteet >= 5:
+    elif (
+        tuomari.tokan_pisteet >= 3
+        and tuomari.tokan_pisteet - tuomari.ekan_pisteet >= 2
+    ):
         pelitila["peli_paattynyt"] = True
         pelitila["voittaja"] = (
             "Toinen pelaaja" if pelitila["pelimuoto"] == "pelaajat" else "Tietokone"
