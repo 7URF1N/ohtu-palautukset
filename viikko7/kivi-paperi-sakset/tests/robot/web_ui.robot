@@ -148,9 +148,9 @@ Play Round And Wait For Score
     Click Element    css:#ekan-siirron-valinta button[data-siirto="${first_move}"]
     Click Element    css:#tokan-siirron-valinta button[data-siirto="${second_move}"]
     Click Button    id:pelaa-kierros
-    Wait Until Element Contains    id:ekan-pisteet    ${first_score}
-    Wait Until Element Contains    id:tokan-pisteet    ${second_score}
-    Wait Until Element Contains    id:tasapelit    ${draws}
+    Wait Until Keyword Succeeds    10 seconds    200 milliseconds    Element Text Should Be    id:ekan-pisteet    ${first_score}
+    Wait Until Keyword Succeeds    10 seconds    200 milliseconds    Element Text Should Be    id:tokan-pisteet    ${second_score}
+    Wait Until Keyword Succeeds    10 seconds    200 milliseconds    Element Text Should Be    id:tasapelit    ${draws}
 
 Start New Game And Wait For Reset
     Click Button    Aloita uusi peli
