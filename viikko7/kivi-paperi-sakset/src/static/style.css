@@ -40,6 +40,7 @@ button, select {
 
 button:hover:not(:disabled) { background: #e0f2fe; }
 button:disabled { cursor: not-allowed; opacity: 0.55; }
+.siirrot button:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
 
 .tulokset {
   margin-top: 2rem;
