@@ -43,6 +43,14 @@ Helsingin yliopiston Ohjelmistotuotanto-kurssin 2026 harjoitustehtävien palautu
 - **Tehtävät 5–6 – Parannettu kyselykieli:** [QueryBuilder](viikko6/query-language/src/query_builder.py)
 - **Tehtävä 7 – Suunnittele ensin, toteuta sitten:** [Kyselyparseri](viikko6/query-language/src/query_parser.py) | [Dokumentaatio](viikko6/query-language/QUERY_LANGUAGE.md) | [AI-raportti](viikko6/plan.md)
 
+## Viikko 7
+
+- **Tehtävät 3–4 – Kivi-paperi-sakset ja refaktorointi:** [kivi-paperi-sakset](viikko7/kivi-paperi-sakset)
+- **Tehtävä 5 – Web-käyttöliittymä agentin avulla:** [KPS-projekti](viikko7/kivi-paperi-sakset) | [Katselmointikomento](viikko7/kivi-paperi-sakset/.opencode/commands/katselmointi.md) | [AI-raportti](viikko7/agent.md)
+- **Tehtävä 6 – MCP ja skillsit:** [ui-testaus](viikko7/kivi-paperi-sakset/.opencode/skills/ui-testaus/SKILL.md) | [MCP-raportti](viikko7/mcp.md)
+- **Tehtävä 7 – Oma MCP-palvelin:** [query-language](viikko7/query-language) | [MCP-palvelin](viikko7/query-language/src/mcp_server.py) | [AI-raportti](viikko7/oma_mcp.md)
+- **Tehtävä 8 – Tekoäly ja minä:** [reflektio.md](viikko7/reflektio.md)
+
 ## Käytetyt työkalut ja teknologiat
 
 Python, uv, Git, GitHub, GitHub Actions, Flask, Robot Framework, Playwright ja OpenCode.
